@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Změna trvalého pobytu – průvodce</title>
+<meta name="claude:search" content="Průvodce změnou trvalého pobytu krok za krokem. Uživatel odpoví na několik otázek o své situaci a stránka mu ukáže jen kroky, které se ho týkají, seřazené na svislé ose s rozbalovacími detaily. Vzhled podle českého státního design systému: modrá hlavička, bílé karty na světle šedém pozadí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: věcný, klidný státní průvodce, jazyk občana
+   IDEA: osa kroků jako na gov.uk step-by-step, rozcestník situace nad ní
+   PICTURE: samotný průvodce (otázky → osobní osa kroků)
+   COLOUR and TYPE: gov.cz design system – modrá #2362a2 / #00469b, text #262626, Roboto
+   LAYOUT: jeden sloupec obsahu do 800 px, vpravo Obsah na širokých obrazovkách */
+:root{color-scheme:light;--hdr:#2362a2;--pri:#00469b;--pri-t:#003e8a;--pri-sub:#e2eef8;--ink:#262626;--ink2:#4f4f4f;--line:#e7e7e7;--bg:#f4f4f4;--card:#fff;--ok:#1e7a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Roboto,Arial,sans-serif;letter-spacing:.012em;overflow-x:clip}
+a{color:var(--pri-t)}
+h1,h2,h3{font-weight:500;line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;letter-spacing:inherit}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{background:var(--hdr);color:#fff}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:12px}
+.brand{font-size:20px;font-weight:700}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <div class="brand">Průvodce pro občany</div>
+  </div>
+</header>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,800px) 240px;gap:64px;padding-block:28px 64px}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+.crumbs{font-size:15px;color:var(--ink2);margin-bottom:20px}
+.crumbs span{margin:0 6px}
+h1{font-size:clamp(32px,4vw,44px);margin-bottom:24px}
+.lead{font-size:19px;color:var(--ink2);margin:0 0 24px;max-width:680px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:32px}
+@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fact{background:var(--card);border-radius:8px;padding:14px 16px}
+.fact b{display:block;font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:2px}
+.fact span{font-size:17px}
+.toc{position:sticky;top:24px;align-self:start;padding-top:44px}
+.toc h2{font-size:20px;margin-bottom:12px}
+.toc a{display:block;padding:6px 0;font-size:16px}
+.toc a[hidden]{display:none}
+</style>
+<div class="wrap layout">
+<main>
+  <nav class="crumbs" aria-label="Drobečková navigace">Životní události<span>›</span>Bydlení<span>›</span><strong>Změna trvalého pobytu</strong></nav>
+  <h1>Změna trvalého pobytu</h1>
+  <div class="facts" aria-label="Základní informace">
+    <div class="fact"><b>Kde</b><span>Osobně na obecním úřadě v obci, kam se stěhujete</span></div>
+    <div class="fact"><b>Co s sebou</b><span>Občanský průkaz a doklad, že na nové adrese můžete bydlet, např. nájemní smlouvu</span></div>
+    <div class="fact"><b>Od kdy změna platí</b><span>Hned. Na úřadě dostanete potvrzení o změně</span></div>
+  </div>
+
+<style>
+.card{background:var(--card);border-radius:8px;padding:24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:8px;font-weight:700;font-size:17px;cursor:pointer;border:1px solid var(--pri);text-decoration:none}
+.btn.solid{background:var(--pri);color:#fff}
+.btn.out{background:#fff;color:var(--pri-t)}
+.btn.link{border-color:transparent;background:none;color:var(--pri-t);text-decoration:underline;padding:0 4px;font-weight:500}
+.note{display:none;margin-top:14px;width:100%;font-size:16px;color:var(--ink2)}
+.note.on{display:block}
+</style>
+
+<style>
+.q{border:0;margin:32px 0 0;padding:0}
+.q:first-of-type{margin-top:16px}
+.q legend{font-size:18px;font-weight:500;padding:0;margin-bottom:2px}
+.q .hint{font-size:15px;color:var(--ink2);margin:0 0 4px}
+.req{color:#c4001a;text-decoration:none;font-weight:700;border:0}
+.req-note{font-size:14px;color:var(--ink2);margin:24px 0 12px}
+.chipset{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px 8px 14px;border:1px solid #b5b5b5;border-radius:24px;background:#fff;font-size:17px;color:var(--ink);transition:background .12s,border-color .12s}
+.chip:hover span{border-color:var(--pri)}
+.chip input:checked+span{background:var(--pri-sub);border-color:var(--pri);color:var(--pri-t);font-weight:500}
+.chip span::before{content:"";flex:none;width:18px;height:18px;border:2px solid #6b6b6b;background:#fff;box-sizing:border-box}
+.chip input[type=radio]+span::before{border-radius:50%}
+.chip input[type=checkbox]+span::before{border-radius:3px}
+.chip input[type=radio]:checked+span::before{border-color:var(--pri);background:radial-gradient(circle,var(--pri) 0 4px,#fff 4.5px)}
+.chip input[type=checkbox]:checked+span::before{border-color:var(--pri);background:var(--pri) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.chip input:focus-visible+span{outline:3px solid #ffb400;outline-offset:2px}
+.form-end{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.err{color:#c4001a;font-size:16px;margin:0;width:100%;display:none}
+.err.on{display:block}
+.q.bad legend{color:#c4001a}
+.q.bad legend::after{content:" – vyberte jednu možnost";font-weight:400;font-size:15px}
+.sum{display:none}
+.sum.on{display:block}
+.sum h2,.situ h2{font-size:24px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 16px;border:1px solid var(--pri);border-radius:24px;background:var(--pri-sub);color:var(--pri-t);font-size:16px;font-weight:500}
+.chips li::before{content:"";width:12px;height:7px;border:solid var(--pri);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-2px)}
+.chips-skip{margin:8px 0 16px;color:var(--ink2)}
+.situ .sub{color:var(--ink2);margin:0 0 12px;font-size:16px}
+</style>
+  <section class="card situ" id="situace" aria-labelledby="sit-h">
+    <form id="f" novalidate>
+      <h2 id="sit-h">Upřesněte svou situaci</h2>
+      <p class="sub">Podle odpovědí vám ukážeme jen kroky, které se vás týkají.</p>
+
+      <fieldset class="q">
+        <legend>Kde budete na nové adrese bydlet? <abbr class="req" title="povinné">*</abbr></legend>
+        <div class="chipset">
+          <label class="chip"><input type="radio" name="byt" value="vlastnik"><span>Ve vlastním bytě nebo domě</span></label>
+          <label class="chip"><input type="radio" name="byt" value="najem"><span>V nájmu, podnájmu nebo na ubytovně (mám smlouvu)</span></label>
+          <label class="chip"><input type="radio" name="byt" value="bez"><span>U rodiny nebo známých (nemám smlouvu)</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>Co z toho se vás týká?</legend>
+        <p class="hint">Můžete vybrat víc možností. Nic z toho se vás netýká? Nechte nezaškrtnuté.</p>
+        <div class="chipset">
+          <label class="chip"><input type="checkbox" name="auto" value="ano"><span>Mám auto</span></label>
+          <label class="chip"><input type="checkbox" name="duchod" value="ano"><span>Pobírám důchod</span></label>
+          <label class="chip"><input type="checkbox" name="up" value="ano"><span>Jsem na Úřadu práce nebo beru dávky</span></label>
+          <label class="chip"><input type="checkbox" name="pes" value="ano"><span>Mám psa</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>U které zdravotní pojišťovny jste? <abbr class="req" title="povinné">*</abbr></legend>
+        <div class="chipset">
+          <label class="chip"><input type="radio" name="zp" value="vzp"><span>VZP</span></label>
+          <label class="chip"><input type="radio" name="zp" value="jina"><span>Jiná</span></label>
+        </div>
+      </fieldset>
+
+      <p class="req-note"><span class="req">*</span> Povinné otázky</p>
+      <div class="form-end">
+        <p class="err" id="err" role="alert">Vyberte prosím, kde budete bydlet a u které jste pojišťovny, nebo otázky přeskočte.</p>
+        <button class="btn solid" type="submit">Zobrazit můj postup</button>
+        <button class="btn link" type="button" id="skip">Přeskočit otázky a zobrazit všechny kroky</button>
+      </div>
+    </form>
+    <div class="sum" id="sum" role="status">
+      <h2>Vaše situace</h2>
+      <ul class="chips" id="chips"></ul>
+      <p class="chips-skip" id="chips-skip" style="display:none">Otázky jste přeskočili, zobrazujeme všechny kroky.</p>
+      <button class="btn out" type="button" id="edit">Změnit odpovědi</button>
+    </div>
+  </section>
+
+<style>
+.plan{display:none;margin-top:32px}
+.plan.on{display:block}
+.plan-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.plan-top h2{font-size:28px}
+.group{font-size:15px;font-weight:700;color:var(--ink2);margin:28px 0 0 56px}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.step{position:relative;padding-left:56px}
+.step::before{content:"";position:absolute;left:19px;top:0;bottom:0;border-left:2px solid #c9c9c9}
+.steps .step:first-child::before{top:28px}
+.steps .step:last-child::before{bottom:auto;height:28px}
+.num{position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #c9c9c9;display:grid;place-content:center;font-weight:700;color:var(--ink)}
+.step.opt-step .num{border-style:dashed}
+.acc{background:var(--card);border-radius:8px;margin:10px 0}
+.acc-h{all:unset;box-sizing:border-box;display:flex;gap:16px;width:100%;padding:18px 20px;cursor:pointer;align-items:flex-start;border-radius:8px}
+.acc-h:focus-visible{outline:3px solid #ffb400}
+.acc-t{flex:1}
+.acc-t b{display:block;font-weight:500;font-size:19px;color:var(--pri-t)}
+.acc-t small{display:block;font-size:15px;color:var(--ink2);margin-top:4px}
+.tag{display:inline-block;font-size:13px;font-weight:500;background:#f0f0f0;color:var(--ink2);border-radius:4px;padding:2px 8px;margin-bottom:6px}
+.chev{flex:none;width:20px;height:20px;margin-top:5px;transition:transform .15s}
+.acc-h[aria-expanded=true] .chev{transform:rotate(180deg)}
+.acc-b{display:none;padding:0 20px 20px;border-top:1px solid var(--line);color:var(--ink)}
+.acc-b.on{display:block}
+.acc-b h3{font-size:17px;font-weight:700;margin:18px 0 6px}
+.acc-b p,.acc-b ul{margin:0 0 8px}
+.acc-b>p:first-child,.acc-b>ul:first-child{margin-top:16px}
+.acc-b ul{padding-left:22px}
+.acc-b li{margin-bottom:4px}
+.acc-b .small{font-size:15px;color:var(--ink2)}
+.more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.more summary{cursor:pointer;color:var(--pri-t);font-weight:500}
+.more p{margin-top:8px}
+.find-note{display:none;font-size:15px;color:var(--ink2);margin-top:8px}
+.find-note.on{display:block}
+</style>
+  <section class="plan" id="postup" aria-labelledby="pl-h">
+    <div class="plan-top">
+      <h2 id="pl-h">Váš postup krok za krokem</h2>
+      <button class="btn link" type="button" id="all">Rozbalit všechny kroky</button>
+    </div>
+    <div id="steps"></div>
+
+<style>
+.msg{position:relative;background:var(--pri-sub);border-radius:8px;padding:16px 16px 16px 20px;margin-top:32px;overflow:hidden}
+.msg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pri)}
+.msg h2{font-size:20px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.msg ul{margin:0;padding-left:22px}
+.msg li{margin-bottom:4px}
+.rel{margin-top:40px}
+.rel h2{font-size:24px;margin-bottom:12px}
+.rel-list{display:grid;gap:0}
+.rel-list .acc-b p{margin-top:16px}
+.rel-item{background:var(--card);border-radius:8px;padding:16px 20px}
+.rel-item b{display:block;font-weight:500;font-size:18px;margin-bottom:4px}
+.rel-item p{margin:0;color:var(--ink2);font-size:16px}
+.src{margin-top:32px;font-size:14px;color:var(--ink2)}
+</style>
+    <div class="msg" id="auto">
+      <h2><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="#00469b" d="M2 6a6 6 0 1 1 10.17 4.31c-.47.46-.88 1.05-1.06 1.69H4.89c-.18-.64-.6-1.23-1.06-1.69A5.98 5.98 0 0 1 2 6Zm3.5 7h5v1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-1Z"/></svg>Co se stane automaticky</h2>
+      <ul id="auto-list"></ul>
+    </div>
+
+  </section>
+  <section class="rel" id="myslet" aria-labelledby="rel-h" hidden>
+    <h2 id="rel-h">Na co ještě myslet</h2>
+    <div class="rel-list" id="rel"></div>
+  </section>
+
+  <p class="src">Informace vycházejí z Portálu veřejné správy a webu Ministerstva vnitra. Ověřeno <span data-today>19. 12. 2026</span>.</p>
+</main>
+
+<nav class="toc" aria-label="Obsah stránky">
+  <h2>Obsah</h2>
+  <a href="#situace">Vaše situace</a>
+  <a href="#postup" id="toc-postup">Postup krok za krokem</a>
+  <a href="#myslet" id="toc-myslet">Na co ještě myslet</a>
+</nav>
+</div>
+
+<style>
+.ftr{background:#3b3b3b;color:#ddd;font-size:15px}
+.ftr .wrap{padding-block:32px}
+</style>
+<footer class="ftr"><div class="wrap">Průvodce pro občany · Změna trvalého pobytu</div></footer>
+
+<script>
+{
+const CHEV='<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="#003e8a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 6l5 5 5-5"/></svg>';
+const housing={
+  vlastnik:'<li><b>Jste vlastník:</b> nic nedokládáte, úřad si vlastnictví ověří v katastru nemovitostí.</li>',
+  najem:'<li><b>Bydlíte v nájmu, podnájmu nebo v ubytování:</b> platná nájemní, podnájemní nebo ubytovací smlouva.</li>',
+  bez:'<li><b>Nemáte smlouvu:</b> souhlas vlastníka nebo jiné osoby, která je danou nemovitost oprávněná využívat. Souhlas můžete doložit dvěma způsoby:<ul><li>tato osoba přijde s vámi na úřad a podepíše souhlas přímo na přihlašovací lístek,</li><li>nebo vám předem dá písemný souhlas s úředně ověřeným podpisem.</li></ul></li>'
+};
+const docs=a=>{
+  const h=a.byt?housing[a.byt]:housing.vlastnik+housing.najem+housing.bez;
+  const lbl=a.byt?'Doklad, že na nové adrese můžete bydlet:':'Doklad, že v bytě nebo domě můžete bydlet:';
+  return `<ul>
+  <li><b>Platný občanský průkaz.</b> Pokud ho nemáte, jiný obdobný úřední doklad totožnosti.</li>
+  <li><b>Přihlašovací lístek k trvalému pobytu.</b> Dostanete ho na úřadě, kde ho vyplníte a podepíšete. Použít jde jen originální tiskopis z úřadu.</li>
+  <li><b>${lbl}</b><ul>${h}</ul></li></ul>`;
+};
+const STEPS=[
+ {id:'ohlaseni',must:1,t:'Ohlaste změnu trvalého pobytu',s:'Osobně na obecním úřadě v obci, kam se stěhujete · 50 Kč',
+  b:a=>`<h3>Kde to vyřídíte</h3>
+  <p>Na <b>obecním úřadě v obci, kam se stěhujete</b>. V Praze a některých velkých městech je to úřad městské části nebo městského obvodu.</p>
+  <p>Vyřídit to musíte <b>osobně</b>. Online ani datovou schránkou to nejde.</p>
+  <button class="btn out" type="button" data-find>Najít úřad podle nové adresy</button>
+  <p class="find-note" role="status">Vyhledávání úřadů teď není k dispozici.</p>
+  <h3>Co budete potřebovat</h3>${docs(a)}
+  <h3>Kolik to stojí</h3>
+  <p><b>50 Kč.</b> Děti do 15 let neplatí. Způsob platby ověřte na svém úřadě.</p>
+  <h3>Od kdy změna platí</h3>
+  <ul><li><b>Nová adresa trvalého pobytu platí ode dne, kdy změnu na úřadě ohlásíte.</b></li>
+  <li>Hned na místě dostanete <b>potvrzení o změně trvalého pobytu</b>.</li>
+  <li>Starý občanský průkaz platí ještě <b>45 dnů</b> od ohlášení.</li></ul>
+  <details class="more"><summary>Co když úřad najde nedostatky v dokladech?</summary><p>Vyzve vás k jejich doplnění a dá vám na to aspoň 15 dnů. Když je v té lhůtě neodstraníte, změnu nezaeviduje.</p></details>`},
+ {id:'op',must:1,t:'Požádejte o nový občanský průkaz',s:'Nejlépe hned při ohlášení změny · zdarma',
+  b:()=>`<h3>Jak to probíhá</h3>
+  <p>Žádost nevyplňujete, připraví ji úředník. Vyfotí vás a sejme otisky prstů. Vy jen zkontrolujete údaje a podepíšete.</p>
+  <h3>Kdy požádat</h3>
+  <p>Požádejte hned při ohlášení nebo co nejdřív po něm. Starý průkaz platí už jen <b>45 dnů</b> od ohlášení. Když požádáte později, budete s sebou potřebovat i rodný list.</p>
+  <p class="small">Nejzazší termín je 60 dnů od ohlášení.</p>
+  <h3>Kde požádat</h3>
+  <p>O nový občanský průkaz můžete požádat na kterémkoli <a href="https://portal.gov.cz/organy-verejne-moci/?razeni=&amp;ovm_kod_kategorie=KO136&amp;ovm_kod_pravni_formy=" target="_blank" rel="noopener">obecním úřadě obce s rozšířenou působností</a>, v Praze na kterémkoli úřadě Prahy 1–22. Nezáleží na tom, kde máte trvalý pobyt.</p>
+  <p>Pokud je úřad v místě nového bydliště zároveň městský úřad obce s rozšířenou působností (nebo úřad Prahy 1–22), můžete při jedné návštěvě ohlásit změnu trvalého pobytu i požádat o nový občanský průkaz.</p>
+  <h3>Kolik to stojí</h3>
+  <ul><li>Nový občanský průkaz je po změně trvalého pobytu <b>zdarma</b> (pro dítě do 15 let 100 Kč).</li>
+  <li>Příplatky jen na přání: vyzvednutí na jiném úřadě 100 Kč, rychlejší vydání podle zvolené lhůty a úřadu.</li></ul>
+  <h3>Kdy bude hotový</h3>
+  <ul><li><b>Nový občanský průkaz bývá hotový do 30 dnů</b> od podání žádosti.</li>
+  <li>Když ho potřebujete dřív, můžete za poplatek požádat o vydání do 5 pracovních dnů nebo do 24 hodin. Ve variantě do 24 hodin ho převezmete jen na Ministerstvu vnitra. Lhůtu je potřeba zvolit už při podání žádosti, dodatečně ji změnit nejde.</li>
+  <li>Do žádosti můžete uvést <b>telefon nebo e-mail</b>. Úřad vám dá vědět, až si průkaz můžete vyzvednout.</li></ul>`},
+ {id:'vyzvednuti',must:1,t:'Vyzvedněte si nový občanský průkaz',s:'Obvykle je hotový do 30 dnů od podání žádosti',
+  b:()=>`<ul><li><b>Na úřadě, kde jste o průkaz požádali.</b></li>
+  <li>Chcete-li ho vyzvednout jinde, uveďte v žádosti jiný městský úřad (obec s rozšířenou působností). Stojí to 100 Kč.</li>
+  <li>Rychlé průkazy: vydaný do 24 hodin převezmete jen na Ministerstvu vnitra, vydaný do 5 pracovních dnů na stejném úřadě nebo na Ministerstvu vnitra.</li>
+  <li>Vyzvedněte si ho <b>osobně</b>. Jiná osoba ho může převzít jen ze závažného důvodu, a to se zvláštní plnou mocí s úředně ověřeným podpisem.</li>
+  <li>Při převzetí odevzdáte starý průkaz. Když o to požádáte, znehodnocený vám ho nechají.</li></ul>`},
+ {id:'up',when:a=>a.up==='ano',tag:'Jste v evidenci Úřadu práce nebo pobíráte dávky',t:'Nahlaste změnu Úřadu práce',s:'Do 8 kalendářních dnů od ohlášení',
+  b:()=>`<p>Pokud jste v evidenci Úřadu práce nebo pobíráte dávky, nahlaste změnu Úřadu práce <b>do 8 kalendářních dnů od ohlášení změny trvalého pobytu</b>.</p>
+  <h3>Kam to nahlásit</h3>
+  <p>Na kontaktní pracoviště Úřadu práce, pod které spadáte podle <b>nové adresy</b>. Najdete ho v <a href="https://www.uradprace.cz/web/cz/kontakty-2" target="_blank" rel="noopener">seznamu kontaktních pracovišť</a>.</p>
+  <h3>Co budete potřebovat</h3>
+  <p>Vyplněný formulář <a href="https://www.mpsv.cz/hlaseni-zmen-adresy-trvaleho-pobytu-skutecneho-pobytu-a-adresy-pro-dorucovani" target="_blank" rel="noopener">Hlášení změn – adresy trvalého pobytu</a>.</p>
+  <h3>Jak to nahlásit</h3>
+  <ul><li>osobně na pracovišti,</li><li>elektronicky,</li><li>poštou.</li></ul>`},
+ {id:'cssz',when:a=>a.duchod==='ano',tag:'Pobíráte důchod',t:'Nahlaste změnu ČSSZ',s:'Do 8 kalendářních dnů od ohlášení',
+  b:()=>`<p>Pokud pobíráte důchod, nahlaste změnu České správě sociálního zabezpečení (ČSSZ) <b>do 8 kalendářních dnů od ohlášení změny trvalého pobytu</b>.</p>`},
+ {id:'auto',when:a=>a.auto==='ano',tag:'Máte auto',t:'Zapište změnu do registru vozidel',s:'Do 10 pracovních dnů od ohlášení · 40 Kč online, 50 Kč na úřadě',
+  b:()=>`<p>Do <b>10 pracovních dnů od ohlášení změny trvalého pobytu</b> požádejte o zápis změny do registru vozidel. Vyberte si jednu z možností:</p>
+  <h3>Online na Portálu dopravy · 40 Kč</h3>
+  <p>Změnu zapíšete na <a href="https://doprava.gov.cz/" target="_blank" rel="noopener">Portálu dopravy</a>.</p>
+  <h3>Na úřadě · 50 Kč</h3>
+  <p>Vyplňte <a href="https://md.gov.cz/getattachment/Zivotni-situace/Registr-vozidel/zmena-udaju/Zadost-zapis-zmen-udaju-registr-vozidel.pdf.aspx" target="_blank" rel="noopener">žádost o zápis změny</a> a podejte ji na kterémkoli <a href="https://portal.gov.cz/organy-verejne-moci/?razeni=&amp;ovm_kod_kategorie=KO11&amp;ovm_kod_pravni_formy=" target="_blank" rel="noopener">obecním úřadě obce s rozšířenou působností</a>, který vyřizuje registraci vozidel. Podat ji můžete:</p>
+  <ul><li>e-mailem,</li><li>datovou schránkou,</li><li>osobně,</li><li>poštou.</li></ul>`},
+  {id:'povinne',when:a=>a.auto==='ano',tag:'Máte auto',t:'Nahlaste novou adresu pojišťovně povinného ručení',s:'Co nejdříve po ohlášení',
+  b:()=>`<p>Novou adresu nahlaste pojišťovně, u které máte povinné ručení, co nejdříve po ohlášení změny trvalého pobytu. Pojišťovna vám vystaví novou zelenou kartu s aktuálními údaji.</p>`},
+{id:'zp',when:a=>a.zp!=='vzp',tag:'Nejste u VZP',t:'Ověřte si, zda máte změnu nahlásit zdravotní pojišťovně',s:'Podle zákona do 30 dnů',
+  b:()=>`<p>Podle zákona máte změnu nahlásit <b>do 30 dnů</b>. VZP si novou adresu převezme z registru sama, u ostatních pojišťoven si to ověřte.</p>`},
+ {id:'pes',when:a=>a.pes==='ano',tag:'Máte psa staršího 3 měsíců',t:'Přihlaste psa v nové obci',s:'Lhůtu určuje vyhláška obce',
+  b:()=>`<p>Přihlaste psa v nové obci a odhlaste ho ve staré. Lhůtu určuje vyhláška obce.</p>`}
+];
+const LABELS={byt:{vlastnik:'Ve vlastním bytě nebo domě',najem:'V nájmu, podnájmu nebo na ubytovně (mám smlouvu)',bez:'U rodiny nebo známých (nemám smlouvu)'},
+ zp:{vzp:'Pojišťovna: VZP',jina:'Pojišťovna: jiná'}};
+const FLAGS={auto:'Mám auto',duchod:'Pobírám důchod',up:'Jsem na Úřadu práce nebo beru dávky',pes:'Mám psa'};
+const $=s=>document.querySelector(s);
+const f=$('#f');
+
+function stepHTML(st,i,a,skipped){
+  const opt=!st.must;
+  const tag=opt&&skipped?`<span class="tag">Jen pokud: ${st.tag.charAt(0).toLowerCase()+st.tag.slice(1)}</span>`:'';
+  return `<li class="step${opt?' opt-step':''}"><span class="num" aria-hidden="true">${i}</span>
+   <div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="b-${st.id}" id="h-${st.id}">
+   <span class="acc-t">${tag}<b><span class="sr">Krok ${i}: </span>${st.t}</b><small>${st.s}</small></span>${CHEV}</button>
+   <div class="acc-b" id="b-${st.id}" role="region" aria-labelledby="h-${st.id}">${st.b(a)}</div></div></li>`;
+}
+function render(a,skipped){
+  const must=STEPS.filter(s=>s.must), cond=STEPS.filter(s=>!s.must&&(skipped||s.when(a)));
+  let n=0, html=`<p class="group">Musíte udělat</p><ol class="steps">${must.map(s=>stepHTML(s,++n,a,skipped)).join('')}</ol>`;
+  if(cond.length) html+=`<p class="group">${skipped?'Týká se jen některých situací':'Týká se vaší situace'}</p><ol class="steps">${cond.map(s=>stepHTML(s,++n,a,skipped)).join('')}</ol>`;
+  $('#steps').innerHTML=html;
+  const auto=['Úřad zapíše změnu do evidence obyvatel nejpozději do 3 pracovních dnů. Odtud se propíše do registru obyvatel.',
+    'Pokud máte datovou schránku, přijde vám do ní výpis z registru obyvatel.'];
+  if(skipped||a.zp==='vzp') auto.push('VZP si novou adresu převezme z registru sama.');
+  $('#auto-list').innerHTML=auto.map(t=>`<li>${t}</li>`).join('');
+  $('#all').textContent='Rozbalit všechny kroky';
+  $('#postup').classList.add('on');
+}
+function show(a,skipped){
+  f.style.display='none';
+  const fl=Object.keys(FLAGS).filter(k=>a[k]==='ano').map(k=>FLAGS[k]);
+  $('#chips').style.display=skipped?'none':'';$('#chips-skip').style.display=skipped?'':'none';
+  $('#chips').innerHTML=skipped?'':[LABELS.byt[a.byt],...(fl.length?fl:['Nic dalšího se vás netýká']),LABELS.zp[a.zp]].map(t=>`<li>${t}</li>`).join('');
+  $('#sum').classList.add('on');
+  render(a,skipped);
+  $('#myslet').hidden=false;
+  $('#situace').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#rel').innerHTML=[
+    ['odpad','Poplatek za odpad','Jen pokud ho vaše nová obec vybírá','<p>Pokud vaše nová obec vybírá poplatek za odpad, přihlaste se k poplatku v nové obci a odhlaste se ve staré. Zda obec poplatek vybírá, zjistíte na jejím webu nebo úřadě.</p>'],
+    ['rp','Řidičský průkaz','Nemění se','<p>Při změně trvalého pobytu se řidičský průkaz nemění.</p>']
+  ].map(([id,h,sm,b])=>`<div class="acc"><button class="acc-h" type="button" aria-expanded="false" aria-controls="b-${id}" id="h-${id}"><span class="acc-t"><b>${h}</b><small>${sm}</small></span>${CHEV}</button><div class="acc-b" id="b-${id}" role="region" aria-labelledby="h-${id}">${b}</div></div>`).join('');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const a={};
+  ['byt','zp'].forEach(k=>{const c=f.querySelector(`input[name=${k}]:checked`);if(c)a[k]=c.value});
+  Object.keys(FLAGS).forEach(k=>{a[k]=f.querySelector(`input[name=${k}]`).checked?'ano':'ne'});
+  const miss=[];
+  f.querySelectorAll('.q').forEach(q=>q.classList.remove('bad'));
+  if(!a.byt){miss.push('kde budete bydlet');f.querySelector('input[name=byt]').closest('.q').classList.add('bad')}
+  if(!a.zp){miss.push('u které jste zdravotní pojišťovny');f.querySelector('input[name=zp]').closest('.q').classList.add('bad')}
+  if(miss.length){$('#err').textContent='Vyberte prosím, '+miss.join(' a ')+'. Nebo otázky přeskočte.';$('#err').classList.add('on');f.querySelector('.q.bad').scrollIntoView({behavior:'smooth',block:'center'});return}
+  $('#err').classList.remove('on');show(a,false);
+});
+f.addEventListener('pointerdown',e=>{const l=e.target.closest('.chip');if(l){const i=l.querySelector('input');i.dataset.was=i.checked}});
+f.addEventListener('click',e=>{const i=e.target;if(i.matches('.chip input[type=radio]')){if(i.dataset.was==='true')i.checked=false;delete i.dataset.was}});
+$('#toc-postup').addEventListener('click',e=>{e.preventDefault();if(!$('#postup').classList.contains('on'))show({},true);$('#postup').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#toc-myslet').addEventListener('click',e=>{e.preventDefault();$('#myslet').hidden=false;$('#myslet').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#skip').addEventListener('click',()=>{$('#err').classList.remove('on');show({},true)});
+$('#edit').addEventListener('click',()=>{$('#sum').classList.remove('on');f.style.display='';$('#postup').classList.remove('on');$('#myslet').hidden=true;$('#situace').scrollIntoView({behavior:'smooth',block:'start'})});
+document.addEventListener('click',e=>{
+  const h=e.target.closest('.acc-h');
+  if(h){const o=h.getAttribute('aria-expanded')!=='true';h.setAttribute('aria-expanded',o);document.getElementById(h.getAttribute('aria-controls')).classList.toggle('on',o);return}
+  const fb=e.target.closest('[data-find]');
+  if(fb){fb.nextElementSibling.classList.add('on')}
+});
+$('#all').addEventListener('click',()=>{
+  const hs=[...document.querySelectorAll('#steps .acc-h')],open=hs.some(h=>h.getAttribute('aria-expanded')!=='true');
+  hs.forEach(h=>{h.setAttribute('aria-expanded',open);document.getElementById(h.getAttribute('aria-controls')).classList.toggle('on',open)});
+  $('#all').textContent=open?'Sbalit všechny kroky':'Rozbalit všechny kroky';
+});
+}
+</script>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<script>{const d=new Date();document.querySelectorAll('[data-today]').forEach(e=>e.textContent=`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()}`)}</script>
+</body>
+</html>
