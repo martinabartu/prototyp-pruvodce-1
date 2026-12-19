@@ -195,7 +195,7 @@ h1{font-size:clamp(32px,4vw,44px);margin-bottom:24px}
   <section class="plan" id="postup" aria-labelledby="pl-h">
     <div class="plan-top">
       <h2 id="pl-h">Váš postup krok za krokem</h2>
-      <button class="btn link" type="button" id="all">Rozbalit podrobnosti jednotlivých kroků</button>
+      <button class="btn link" type="button" id="all">Rozbalit podrobnosti</button>
     </div>
     <div id="steps"></div>
 
@@ -338,11 +338,12 @@ function render(a,skipped){
   let n=0, html=`<p class="group">Musíte udělat</p><ol class="steps">${must.map(s=>stepHTML(s,++n,a,skipped)).join('')}</ol>`;
   if(cond.length) html+=`<p class="group">${skipped?'Týká se jen některých situací':'Týká se vaší situace'}</p><ol class="steps">${cond.map(s=>stepHTML(s,++n,a,skipped)).join('')}</ol>`;
   $('#steps').innerHTML=html;
+  $('#pl-h').textContent=skipped?'Všechny kroky':'Váš postup krok za krokem';
   const auto=['Úřad zapíše změnu do evidence obyvatel nejpozději do 3 pracovních dnů. Odtud se propíše do registru obyvatel.',
     'Pokud máte datovou schránku, přijde vám do ní výpis z registru obyvatel.'];
   if(skipped||a.zp==='vzp') auto.push('VZP si novou adresu převezme z registru sama.');
   $('#auto-list').innerHTML=auto.map(t=>`<li>${t}</li>`).join('');
-  $('#all').textContent='Rozbalit podrobnosti jednotlivých kroků';
+  $('#all').textContent='Rozbalit podrobnosti';
   $('#postup').classList.add('on');
 }
 function show(a,skipped){
@@ -386,7 +387,7 @@ document.addEventListener('click',e=>{
 $('#all').addEventListener('click',()=>{
   const hs=[...document.querySelectorAll('#steps .acc-h')],open=hs.some(h=>h.getAttribute('aria-expanded')!=='true');
   hs.forEach(h=>{h.setAttribute('aria-expanded',open);document.getElementById(h.getAttribute('aria-controls')).classList.toggle('on',open)});
-  $('#all').textContent=open?'Sbalit podrobnosti jednotlivých kroků':'Rozbalit podrobnosti jednotlivých kroků';
+  $('#all').textContent=open?'Sbalit podrobnosti':'Rozbalit podrobnosti';
 });
 }
 </script>
