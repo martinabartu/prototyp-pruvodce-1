@@ -195,7 +195,7 @@ h1{font-size:clamp(32px,4vw,44px);margin-bottom:24px}
   <section class="plan" id="postup" aria-labelledby="pl-h">
     <div class="plan-top">
       <h2 id="pl-h">Váš postup krok za krokem</h2>
-      <button class="btn link" type="button" id="all">Rozbalit všechny kroky</button>
+      <button class="btn link" type="button" id="all">Rozbalit podrobnosti jednotlivých kroků</button>
     </div>
     <div id="steps"></div>
 
@@ -342,7 +342,7 @@ function render(a,skipped){
     'Pokud máte datovou schránku, přijde vám do ní výpis z registru obyvatel.'];
   if(skipped||a.zp==='vzp') auto.push('VZP si novou adresu převezme z registru sama.');
   $('#auto-list').innerHTML=auto.map(t=>`<li>${t}</li>`).join('');
-  $('#all').textContent='Rozbalit všechny kroky';
+  $('#all').textContent='Rozbalit podrobnosti jednotlivých kroků';
   $('#postup').classList.add('on');
 }
 function show(a,skipped){
@@ -386,7 +386,7 @@ document.addEventListener('click',e=>{
 $('#all').addEventListener('click',()=>{
   const hs=[...document.querySelectorAll('#steps .acc-h')],open=hs.some(h=>h.getAttribute('aria-expanded')!=='true');
   hs.forEach(h=>{h.setAttribute('aria-expanded',open);document.getElementById(h.getAttribute('aria-controls')).classList.toggle('on',open)});
-  $('#all').textContent=open?'Sbalit všechny kroky':'Rozbalit všechny kroky';
+  $('#all').textContent=open?'Sbalit podrobnosti jednotlivých kroků':'Rozbalit podrobnosti jednotlivých kroků';
 });
 }
 </script>
